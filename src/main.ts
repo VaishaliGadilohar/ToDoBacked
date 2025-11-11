@@ -1,0 +1,21 @@
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+import { ValidationPipe } from '@nestjs/common';
+
+const Port = process.env.PORT ?? 3000;
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,
+    forbidNonWhitelisted: true,
+    transform: true,
+  }));
+  app.setGlobalPrefix('api');
+  await app.listen(Port);
+  console.log(`Application is running on: http://localhost:${Port}`);
+
+  
+}
+bootstrap();
+
+
